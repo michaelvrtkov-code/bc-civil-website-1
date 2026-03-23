@@ -1,0 +1,63 @@
+import React from "react";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { motion } from "framer-motion";
+
+export default function Website() {
+  return (
+    <div className="min-h-screen bg-gray-50 text-gray-900">
+      {/* Hero Section */}
+      <section className="text-center py-20 px-6">
+        <motion.h1
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="text-5xl font-bold mb-4"
+        >
+          B & C Civil Solutions NSW
+        </motion.h1>
+        <p className="text-lg mb-6 max-w-xl mx-auto">
+          Sydney-based civil and excavation contractors delivering reliable, no-nonsense results. Bulk earthworks, haulage, and site prep done right, on time.
+        </p>
+        <Button className="rounded-2xl px-6 py-3 text-lg">
+          Get a Quote
+        </Button>
+      </section>
+
+      {/* Services */}
+      <section className="py-16 px-6 max-w-6xl mx-auto grid md:grid-cols-3 gap-6">
+        {["Bulk Earthworks", "Excavation", "Haulage", "Site Preparation", "Drainage", "Detailed Excavation"].map((service, i) => (
+          <Card key={i} className="rounded-2xl shadow">
+            <CardContent className="p-6">
+              <h3 className="text-xl font-semibold mb-2">{service}</h3>
+              <p>
+                Professional {service.toLowerCase()} services delivered on time and on budget.
+              </p>
+            </CardContent>
+          </Card>
+        ))}
+      </section>
+
+      {/* About */}
+      <section className="py-16 px-6 bg-white text-center">
+        <h2 className="text-3xl font-bold mb-4">About Us</h2>
+        <p className="max-w-2xl mx-auto">
+          B & C Civil Solutions NSW is a trusted civil contractor servicing Sydney and surrounding areas. We specialise in excavation, bulk haulage, and site preparation with a focus on reliability, efficiency, and getting the job done properly the first time.
+        </p>
+      </section>
+
+      {/* Contact */}
+      <section className="py-16 px-6 text-center">
+        <h2 className="text-3xl font-bold mb-4">Contact</h2>
+        <p className="mb-4">Need it done properly the first time?</p>
+        <Button className="rounded-2xl px-6 py-3 text-lg">
+          Request a Quote
+        </Button>
+      </section>
+
+      {/* Footer */}
+      <footer className="py-6 text-center text-sm text-gray-500">
+        © {new Date().getFullYear()} B & C Civil Solutions NSW. All rights reserved.
+      </footer>
+    </div>
+  );
+}
